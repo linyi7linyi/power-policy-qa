@@ -1,47 +1,47 @@
-# 电力市场政策智能问答 Agent
+# Power Market Policy Q&A Agent
 
-基于政策 PDF 的检索增强问答系统。流程包括文档解析、向量库构建、LangGraph Agent 问答、Streamlit 界面和简易评估。
+A retrieval-augmented question answering system for electricity market policy documents. The pipeline covers PDF parsing, vector database construction, LangGraph agents, a Streamlit interface, and a simple evaluation script.
 
-## 目录结构
+## Project layout
 
 ```text
-data/                 政策 PDF 原文
-src/                  主流程代码
-legacy/               早期实验脚本
-outputs/              运行产物（向量库、记忆、评估结果等，默认不入库）
-requirements.txt      Python 依赖
-.env.example          API Key 配置示例
+data/                 Source policy PDFs
+src/                  Main pipeline code
+legacy/               Early experimental scripts
+outputs/              Runtime artifacts such as the vector store, memory, and evaluation results
+requirements.txt      Python dependencies
+.env.example          API key configuration template
 ```
 
-## 主流程
+## Pipeline
 
-1. `src/parse_pdf_01.py` 或 `src/v2_01.py`：解析 PDF，按条款切分
-2. `src/build_vector_db_02.py`：构建 ChromaDB 向量库
-3. `src/agent_03.py` / `src/agent_03v2.py` / `src/agent_multi_03.py`：问答 Agent
-4. `src/streamlit_app_04.py` 或 `src/v2_04.py`：Web 界面
-5. `src/evaluate_05.py`：简易 RAG 评估
+1. `src/parse_pdf_01.py` or `src/v2_01.py`: parse PDFs and split them into policy clauses
+2. `src/build_vector_db_02.py`: build the ChromaDB vector store
+3. `src/agent_03.py` / `src/agent_03v2.py` / `src/agent_multi_03.py`: Q&A agents
+4. `src/streamlit_app_04.py` or `src/v2_04.py`: web interface
+5. `src/evaluate_05.py`: simple RAG evaluation
 
-## 环境准备
+## Setup
 
 ```bash
 pip install -r requirements.txt
 ```
 
-复制 `.env.example` 为 `.env`，填入自己的 DeepSeek API Key：
+Copy `.env.example` to `.env` and fill in your own DeepSeek API key:
 
 ```bash
 copy .env.example .env
 ```
 
-本地模型相关脚本需要先启动 Ollama，并准备 `qwen3:4b`：
+Scripts that use a local model need Ollama running with `qwen3:4b`:
 
 ```bash
 ollama pull qwen3:4b
 ```
 
-EasyOCR 首次运行会自动下载模型，无需把权重文件放进仓库。
+EasyOCR downloads its models on first run, so the weight files do not need to be stored in this repository.
 
-## 运行示例
+## Example commands
 
 ```bash
 python src/v2_01.py
@@ -50,7 +50,7 @@ python src/agent_03v2.py
 streamlit run src/v2_04.py
 ```
 
-## 说明
+## Notes
 
-- API Key 只从环境变量或本地 `.env` 读取，不要写进代码。
-- `outputs/chroma_db/`、`outputs/long_term_memory.json`、EasyOCR 权重属于本地运行产物，默认不上传。
+- The API key is loaded only from environment variables or a local `.env` file.
+- `outputs/chroma_db/`, `outputs/long_term_memory.json`, and EasyOCR weights are local runtime artifacts and are not included in the repository.
