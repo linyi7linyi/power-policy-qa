@@ -1,0 +1,35 @@
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.envrc
+
+# Local model weights and vector DB
+src/easyocr_models/
+*.pth
+outputs/chroma_db/
+outputs/long_term_memory.json
+outputs/policy_chunks_temp.json
+outputs/evaluation_results.json
+
+# Generated parse outputs at project root
+/policy_chunks.json
+/policy_chunks_raw.json
+/policy_chunks_cleaned.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

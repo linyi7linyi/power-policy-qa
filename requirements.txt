@@ -1,0 +1,15 @@
+pymupdf
+easyocr
+sentence-transformers
+chromadb
+langchain
+langgraph
+langchain-community
+langchain-openai
+langchain-ollama
+streamlit
+ragas
+pandas
+openai
+requests
+pdfplumber
